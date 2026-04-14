@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-service
+  labels:
+    app: fastapi         # 👈 මේක අනිවාර්යයි! ServiceMonitor එක මේකයි සොයන්නේ
+spec:
+  selector:
+    app: fastapi       # මෙය ඔබේ Deployment එකේ ඇති label එකට සමාන විය යුතුයි
+  ports:
+    - name: http       # 👈 මේක අනිවාර්යයි! ServiceMonitor එක මේ නම සොයයි
+      protocol: TCP
+      port: 80
+      targetPort: 8000
